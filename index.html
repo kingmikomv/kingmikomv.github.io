@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Arii Haxor — Portfolio</title>
+  <meta name="description"
+    content="Arii Haxor — Network Engineer & Fullstack Developer. MikroTik, Laravel, API integration, network automation." />
+  <meta name="keywords" content="Arii Haxor, MikroTik, Laravel, Fullstack, Network Engineer, API" />
+  <meta name="author" content="Arii Haxor" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Arii Haxor — Network Engineer & Fullstack Developer" />
+  <meta property="og:description"
+    content="MikroTik specialist, Laravel developer, API integration and network automation." />
+  <meta property="og:image" content="https://via.placeholder.com/1200x630.png?text=Arii+Haxor" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://your-domain.example" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/favicon-192.png" />
+
+  <!-- Tailwind config (class dark mode) -->
+  <script>
+    window.tailwind = {
+      config: {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: { poppins: ['Poppins', 'sans-serif'] },
+            colors: { cyan: { DEFAULT: '#00eaff', 500: '#00a6ff' }, glass: 'rgba(255,255,255,0.06)' }
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- small extra styles for glass look -->
+  <style>
+    :root {
+      --glass-light: rgba(255, 255, 255, 0.06);
+      --glass-strong: rgba(255, 255, 255, 0.08);
+    }
+
+    .glass {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.02) 100%);
+      backdrop-filter: blur(8px) saturate(120%);
+      -webkit-backdrop-filter: blur(8px) saturate(120%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .glass-strong {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.03) 100%);
+      backdrop-filter: blur(12px) saturate(120%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* focus ring */
+    :focus {
+      outline: none;
+      box-shadow: 0 0 0 6px rgba(0, 170, 255, 0.06);
+      border-radius: 8px;
+    }
+
+    /* small utility for reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        scroll-behavior: auto !important;
+        animation-duration: 0s !important;
+        transition-duration: 0s !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="font-poppins antialiased bg-gradient-to-b from-gray-900 via-gray-950 to-black text-gray-200">
+
+  <!-- tsParticles background -->
+  <div id="tsparticles" class="fixed inset-0 -z-20"></div>
+
+  <!-- header / nav -->
+  <header class="fixed w-full z-40 top-4">
+    <div class="max-w-6xl mx-auto px-4">
+      <nav class="flex items-center justify-between glass p-3 rounded-2xl shadow-lg">
+        <div class="flex items-center gap-3">
+          <!-- logo -->
+          <a href="#" class="flex items-center gap-2">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" class="text-cyan-400">
+              <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.2" />
+              <path d="M6 15L10 8L14 15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+            <div class="text-sm">
+              <div class="font-semibold">Arii Haxor</div>
+              <div class="text-xs text-gray-400 hidden md:block">Network Engineer • Fullstack</div>
+            </div>
+          </a>
+        </div>
+
+        <!-- desktop links + theme -->
+        <div class="hidden md:flex items-center gap-6">
+          <a href="#home" class="hover:text-cyan-300">Home</a>
+          <a href="#about" class="hover:text-cyan-300">About</a>
+          <a href="#services" class="hover:text-cyan-300">Services</a>
+          <a href="#blog" class="hover:text-cyan-300">Blog</a>
+          <a href="#contact" class="hover:text-cyan-300">Contact</a>
+
+          <button id="theme-toggle" aria-label="Toggle theme" class="p-2 rounded-md glass-strong">
+            <i id="theme-icon" class="fa fa-moon text-cyan-300"></i>
+          </button>
+        </div>
+
+        <!-- mobile -->
+        <div class="md:hidden flex items-center gap-2">
+          <button id="mobile-open" aria-label="Open menu" class="p-2 rounded-md glass-strong">
+            <i class="fa fa-bars text-cyan-300"></i>
+          </button>
+        </div>
+      </nav>
+
+      <!-- mobile menu -->
+      <div id="mobile-menu" class="mt-3 hidden">
+        <div class="glass p-4 rounded-2xl shadow">
+          <a class="block py-2" href="#home">Home</a>
+          <a class="block py-2" href="#about">About</a>
+          <a class="block py-2" href="#services">Services</a>
+          <a class="block py-2" href="#blog">Blog</a>
+          <a class="block py-2" href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- main -->
+  <main class="pt-36">
+    <!-- hero -->
+    <section id="home" class="min-h-[76vh] flex items-center">
+      <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-8 items-center">
+        <div data-aos="fade-right" class="space-y-6">
+          <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">
+            Hi, I’m <span class="text-cyan-400">Arii Haxor</span>
+          </h1>
+
+          <p class="text-lg text-gray-300 max-w-prose">
+            I design and operate networks and web systems — MikroTik, Laravel, automation and scalable APIs.
+          </p>
+
+          <p class="text-lg text-cyan-200 font-medium">
+            <span id="typing-text" class="inline"></span>
+            <span class="inline-block border-r-2 border-cyan-400 ml-2 animate-pulse" style="height:1.2rem"></span>
+          </p>
+
+          <div class="flex flex-wrap gap-3 mt-4">
+            <a href="#portfolio"
+              class="inline-flex items-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-black px-5 py-3 rounded-xl shadow">
+              <i class="fa fa-briefcase"></i> View Work
+            </a>
+            <a href="#contact"
+              class="inline-flex items-center gap-2 border border-white/10 px-5 py-3 rounded-xl hover:bg-gray-800/30">
+              Contact Me
+            </a>
+          </div>
+        </div>
+
+        <div data-aos="fade-left">
+  <div class="rounded-4xl p-1 flex justify-center">
+    <div class="w-80 h-80 md:w-96 md:h-96 rounded-full overflow-hidden shadow-2xl">
+      <img src="ar.png" alt="Arii Haxor"
+           class="w-full h-full object-cover filter grayscale hover:grayscale-0 transition-all duration-500" />
+    </div>
+  </div>
+</div>
+
+
+      </div>
+    </section>
+
+    <!-- about -->
+    <section id="about" class="py-20">
+      <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-8">
+        <div data-aos="fade-up">
+          <h2 class="text-3xl font-bold mb-4">About Me</h2>
+          <p class="text-gray-300 mb-4">Network Engineer & Fullstack Developer specializing in MikroTik automation,
+            Laravel APIs and infrastructure automation.</p>
+
+          <ul class="grid grid-cols-2 gap-3 text-gray-300">
+            <li>• 5+ years experience</li>
+            <li>• 50+ MikroTik deployments</li>
+            <li>• REST APIs & integrations</li>
+            <li>• Performance & security tuning</li>
+          </ul>
+        </div>
+
+        <div data-aos="fade-up" data-aos-delay="120">
+          <div class="p-6 rounded-2xl glass">
+            <h3 class="font-semibold mb-3">Skills</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full bg-gray-800/50 text-sm">MikroTik</span>
+              <span class="px-3 py-1 rounded-full bg-gray-800/50 text-sm">Laravel</span>
+              <span class="px-3 py-1 rounded-full bg-gray-800/50 text-sm">Tailwind</span>
+              <span class="px-3 py-1 rounded-full bg-gray-800/50 text-sm">APIs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- services -->
+    <section id="services" class="py-20 bg-gradient-to-b from-transparent to-gray-900/5">
+      <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-3xl font-bold text-center mb-8">Services</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+          <article data-aos="zoom-in" class="p-6 rounded-2xl glass">
+            <h4 class="font-semibold mb-2">MikroTik Automation</h4>
+            <p class="text-gray-300">PPPoE, VPN, NAT, traffic shaping, scripts and monitoring.</p>
+          </article>
+
+          <article data-aos="zoom-in" data-aos-delay="80" class="p-6 rounded-2xl glass">
+            <h4 class="font-semibold mb-2">Web & API Development</h4>
+            <p class="text-gray-300">Laravel apps, REST APIs, realtime dashboards.</p>
+          </article>
+
+          <article data-aos="zoom-in" data-aos-delay="160" class="p-6 rounded-2xl glass">
+            <h4 class="font-semibold mb-2">Optimization & Monitoring</h4>
+            <p class="text-gray-300">Performance tuning, observability, uptime & alerting pipelines.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- blog -->
+    <section id="blog" class="py-20">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="flex items-center justify-between mb-8">
+          <h2 class="text-3xl font-bold">Latest Blog</h2>
+          <a href="#blog" class="text-cyan-300">View all</a>
+        </div>
+
+        <div id="blog-container" class="grid md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+
+    <!-- portfolio -->
+    <section id="portfolio" class="py-20 bg-gradient-to-b from-transparent to-gray-900/5">
+      <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-3xl font-bold mb-8">Selected Work</h2>
+
+        <!-- Grid project DI SINI -->
+        <div id="projects-container" class="grid md:grid-cols-3 gap-6"></div>
+
+      </div>
+    </section>
+
+
+
+    <!-- contact -->
+    <section id="contact" class="py-20">
+      <div class="max-w-4xl mx-auto px-6">
+        <h2 class="text-3xl font-bold text-center mb-6">Get in touch</h2>
+
+        <form id="contact-form"
+          class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-gray-900/40 p-6 rounded-2xl border border-white/5">
+          <input type="text" name="name" placeholder="Your name"
+            class="p-3 rounded-lg bg-gray-800 border border-white/5 col-span-2" required>
+          <input type="email" name="email" placeholder="Email"
+            class="p-3 rounded-lg bg-gray-800 border border-white/5 col-span-2" required>
+          <textarea name="message" placeholder="Message"
+            class="p-3 rounded-lg bg-gray-800 border border-white/5 col-span-2 h-36" required></textarea>
+
+          <button class="bg-cyan-500 hover:bg-cyan-400 text-black font-semibold px-5 py-3 rounded-lg col-span-2">Send
+            Message</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- footer -->
+    <footer class="py-8 bg-gray-900/20 border-t border-white/5">
+      <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-sm text-gray-400">© <span id="year"></span> Arii Haxor — All rights reserved.</p>
+        <div class="flex gap-4">
+          <a href="#" class="text-cyan-300"><i class="fa fa-linkedin"></i></a>
+          <a href="#" class="text-cyan-300"><i class="fa fa-github"></i></a>
+          <a href="#" class="text-cyan-300"><i class="fa fa-twitter"></i></a>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- libs -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.11.1/tsparticles.bundle.min.js"></script>
+
+  <!-- app script -->
+  <script src="script.js" defer></script>
+  <script src="js/project-loader.js"></script>
+  <script src="js/blog-loader.js"></script>
+</body>
+
+</html>
