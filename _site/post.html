@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">Loading...</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Marked.js -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <!-- Highlight.js -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <style>
+    .glass {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border-radius: 1rem;
+      transition: all 0.3s ease;
+    }
+    .glass:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Hero image dengan gradien overlay untuk efek lebih menarik */
+    #hero {
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.1)), url('https://picsum.photos/1200/600');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    #hero::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2), transparent);
+      pointer-events: none;
+    }
+
+    /* Blog reading experience yang diperbaiki untuk responsivitas */
+    #post-body {
+      line-height: 1.8;
+      font-size: 1.08rem;
+    }
+    @media (max-width: 768px) {
+      #post-body {
+        font-size: 1rem;
+        line-height: 1.7;
+      }
+    }
+
+    #post-body p {
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    #post-body h2 {
+      margin-top: 2.4rem;
+      margin-bottom: 1rem;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #22d3ee;
+      transition: color 0.2s ease;
+    }
+    #post-body h2:hover {
+      color: #06b6d4;
+    }
+
+    #post-body h3 {
+      margin-top: 1.8rem;
+      margin-bottom: 0.6rem;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #38bdf8;
+    }
+
+    #post-body ul, #post-body ol {
+      margin: 1rem 0 1rem 1.5rem;
+      padding-left: 1rem;
+    }
+    #post-body ul li, #post-body ol li {
+      margin-bottom: 0.5rem;
+    }
+
+    #post-body blockquote {
+      border-left: 4px solid #22d3ee;
+      padding-left: 1rem;
+      color: #a0aec0;
+      margin: 1.5rem 0;
+      font-style: italic;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 0.5rem;
+      padding: 1rem;
+    }
+
+    #post-body img {
+      margin: 1.5rem 0;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      max-width: 100%;
+      height: auto;
+    }
+
+    #post-body pre {
+      padding: 1rem;
+      border-radius: 12px;
+      background: #0f172a;
+      margin: 1.5rem 0;
+      overflow-x: auto;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+      position: relative;
+    }
+
+    /* Table styling yang diperbaiki */
+    #post-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      overflow-x: auto;
+      display: block;
+    }
+    #post-body table th, #post-body table td {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 8px 12px;
+    }
+    #post-body table th {
+      background: rgba(255, 255, 255, 0.05);
+      font-weight: 600;
+    }
+
+    /* Share buttons styling */
+    .share-button {
+      transition: transform 0.2s ease;
+    }
+    .share-button:hover {
+      transform: scale(1.1);
+    }
+
+    /* Copy button styling */
+    .copy-button {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #a0aec0;
+      padding: 0.5rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .copy-button:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+  </style>
+</head>
+
+<body class="bg-slate-950 text-gray-200 pb-20 min-h-screen">
+
+  <!-- Hero Image dengan alt text untuk aksesibilitas -->
+  <header id="hero" class="w-full h-64 md:h-80 lg:h-96 bg-cover bg-center rounded-b-3xl shadow-lg" role="banner">
+    <img src="https://picsum.photos/1200/600" alt="Hero image for the blog post" class="sr-only" />
+  </header>
+
+  <main class="max-w-4xl mx-auto px-6 py-8">
+
+    <a href="index.html" class="inline-block mt-6 text-cyan-300 hover:text-cyan-200 transition-colors duration-200">
+      ← Back to Home
+    </a>
+
+    <h1 id="post-title" class="text-3xl md:text-4xl lg:text-5xl font-bold mt-6 leading-tight"></h1>
+
+    <div class="flex items-center gap-4 text-gray-400 mt-4 flex-wrap">
+      <span id="post-date"></span>
+      <span id="reading-time" class="ml-2"></span>
+    </div>
+
+    <!-- Author Info -->
+    <div class="flex items-center gap-4 mt-6">
+      <img id="author-avatar" src="https://picsum.photos/50/50?random=1" alt="Author Avatar" class="w-12 h-12 rounded-full">
+      <div>
+        <p class="text-gray-300 font-semibold" id="author-name">Arii Haxor</p>
+        <p class="text-gray-500 text-sm">Tech Enthusiast & Blogger</p>
+      </div>
+    </div>
+
+    <div id="toc" class="glass p-4 mt-8 text-sm hidden md:block">
+      <h3 class="font-semibold mb-2 text-cyan-300">Table of Contents</h3>
+      <ul id="toc-list" class="space-y-1"></ul>
+    </div>
+
+    <article id="post-body" class="prose prose-invert max-w-none mt-10">
+    </article>
+
+    <!-- Share Section -->
+    <div class="glass p-6 mt-12">
+      <h3 class="text-lg font-semibold mb-4 text-cyan-300">Share this post</h3>
+      <div class="flex gap-4 flex-wrap">
+        <a href="#" id="share-twitter" class="share-button bg-blue-500 text-white px-4 py-2 rounded-lg flex items-center gap-2 hover:bg-blue-600">
+          <i class="fab fa-twitter"></i> Twitter
+        </a>
+        <a href="#" id="share-facebook" class="share-button bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center gap-2 hover:bg-blue-800">
+          <i class="fab fa-facebook-f"></i> Facebook
+        </a>
+        <a href="#" id="share-linkedin" class="share-button bg-blue-600 text-white px-4 py-2 rounded-lg flex items-center gap-2 hover:bg-blue-700">
+          <i class="fab fa-linkedin-in"></i> LinkedIn
+        </a>
+        <a href="#" id="share-copy" class="share-button bg-gray-600 text-white px-4 py-2 rounded-lg flex items-center gap-2 hover:bg-gray-700">
+          <i class="fas fa-link"></i> Copy Link
+        </a>
+      </div>
+    </div>
+
+    <!-- Comments Placeholder -->
+    <div class="glass p-6 mt-8">
+      <h3 class="text-lg font-semibold mb-4 text-cyan-300">Comments</h3>
+      <p class="text-gray-400">Comments are powered by <a href="https://disqus.com/" class="text-cyan-300 hover:text-cyan-200">Disqus</a>. Load the Disqus embed here if needed.</p>
+      <!-- Placeholder for Disqus or other comment system -->
+      <div id="disqus_thread"></div>
+    </div>
+
+  </main>
+
+ 
+
+
+  <script>
+    const slug = new URLSearchParams(location.search).get("slug");
+
+    fetch(`blog/${slug}.md`)
+      .then(r => r.text())
+      .then(md => {
+        const fm = md.match(/---([\s\S]*?)---/)[1];
+        const content = md.replace(/---[\s\S]*?---/, "").trim();
+
+        const title = fm.match(/title:\s*(.*)/)[1];
+        const date = fm.match(/date:\s*(.*)/)[1];
+        const image = (fm.match(/image:\s*(.*)/) || [null, "https://picsum.photos/1200/600"])[1];
+
+        document.getElementById("page-title").textContent = title;
+        document.getElementById("post-title").textContent = title;
+        document.getElementById("post-date").textContent = date;
+
+        // Update hero image dengan fallback
+        const hero = document.getElementById("hero");
+        hero.style.backgroundImage = `linear-gradient(135deg, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.1)), url('${image}')`;
+        hero.querySelector('img').src = image;
+
+        const words = content.split(/\s+/).length;
+        const minutes = Math.ceil(words / 150);
+        document.getElementById("reading-time").textContent = `${minutes} min read`;
+
+        const html = marked.parse(content);
+        const body = document.getElementById("post-body");
+        body.innerHTML = html;
+
+        document.querySelectorAll("pre code").forEach(block => {
+          hljs.highlightElement(block);
+
+          // Add copy button to each code block
+          const pre = block.parentElement;
+          const copyButton = document.createElement("button");
+          copyButton.className = "copy-button";
+          copyButton.innerHTML = '<i class="fas fa-copy"></i>';
+          copyButton.title = "Copy to clipboard";
+          copyButton.addEventListener("click", () => {
+            navigator.clipboard.writeText(block.textContent).then(() => {
+              copyButton.innerHTML = '<i class="fas fa-check"></i>';
+              setTimeout(() => {
+                copyButton.innerHTML = '<i class="fas fa-copy"></i>';
+              }, 2000);
+            }).catch(err => {
+              console.error("Failed to copy: ", err);
+            });
+          });
+          pre.appendChild(copyButton);
+        });
+
+        const headings = body.querySelectorAll("h2, h3");
+
+        if (headings.length > 0) {
+          document.getElementById("toc").classList.remove("hidden");
+
+          headings.forEach((h, i) => {
+            const id = `sec-${i}`;
+            h.id = id;
+
+            const li = document.createElement("li");
+            li.innerHTML = `<a href="#${id}" class="text-cyan-300 hover:text-cyan-200 transition-colors duration-200">${h.textContent}</a>`;
+            document.getElementById("toc-list").appendChild(li);
+          });
+        }
+
+        // Share functionality
+        const url = window.location.href;
+        const titleEncoded = encodeURIComponent(title);
+
+        document.getElementById("share-twitter").href = `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${titleEncoded}`;
+        document.getElementById("share-facebook").href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+        document.getElementById("share-linkedin").href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+        document.getElementById("share-copy").addEventListener("click", (e) => {
+          e.preventDefault();
+          navigator.clipboard.writeText(url).then(() => {
+            alert("Link copied to clipboard!");
+          });
+        });
+      })
+      .catch(err => {
+        console.error("Error loading blog post:", err);
+        document.getElementById("post-body").innerHTML = "<p class='text-red-400'>Error loading content. Please try again.</p>";
+      });
+  </script>
+</body>
+</html>

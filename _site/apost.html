@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title id="page-title">Loading...</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Marked -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <!-- Highlight.js -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+  <!-- FontAwesome (icons) -->
+  <script src="https://kit.fontawesome.com/a2d9c7e1b4.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --glass: rgba(255,255,255,0.04);
+      --glass-border: rgba(255,255,255,0.06);
+    }
+    body { background: #0b1220; color: #d1d5db; font-family: ui-serif, Georgia, serif; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+    a { color: #67e8f9; }
+    main.container { max-width: 1000px; margin: 0 auto; padding: 28px 20px; display: grid; grid-template-columns: 1fr 300px; gap: 28px; }
+    /* mobile single column */
+    @media(max-width: 980px){ main.container { grid-template-columns: 1fr; } #toc.sticky { position: static; } #share-floating { display:none; } }
+
+    /* hero */
+    #hero { height: 320px; border-bottom-left-radius: 20px; border-bottom-right-radius:20px; background-size:cover; background-position:center; box-shadow: 0 8px 36px rgba(0,0,0,0.6); }
+
+    /* content card */
+    .card { background: var(--glass); border:1px solid var(--glass-border); border-radius:14px; padding:20px; }
+
+    /* post content */
+    #post-title { font-size:2.25rem; font-weight:800; color:#f8fafc; line-height:1.05; }
+    .meta { color:#94a3b8; font-size:0.95rem; display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:8px; }
+    #post-body { margin-top:18px; line-height:1.85; font-size:1.04rem; color:#e2e8f0; }
+    #post-body h2 { margin-top:2.2rem; margin-bottom:0.6rem; font-size:1.6rem; color:#34d399; }
+    #post-body h3 { margin-top:1.6rem; margin-bottom:0.4rem; font-size:1.2rem; color:#60a5fa; }
+    #post-body p { margin:0.9rem 0; color:#cbd5e1; }
+    #post-body img { border-radius:12px; margin:14px 0; width:100%; height:auto; display:block; box-shadow:0 8px 24px rgba(0,0,0,0.5); }
+
+    /* code blocks */
+    pre { border-radius:10px; overflow:auto; position:relative; background:#0f172a; padding:16px; }
+    .code-copy { position:absolute; right:12px; top:12px; background:rgba(0,0,0,0.45); border:1px solid rgba(255,255,255,0.06); padding:6px 10px; border-radius:8px; font-size:12px; cursor:pointer; color:#e6f8ff; }
+
+    /* glass areas */
+    .glass { background: var(--glass); border:1px solid var(--glass-border); padding:14px; border-radius:12px; }
+
+    /* toc (right column) */
+    #toc { position: sticky; top:90px; height:calc(100vh - 120px); overflow:auto; }
+    #toc h4 { color:#67e8f9; font-weight:700; margin-bottom:8px; }
+
+    /* floating share */
+    #share-floating { position: fixed; left:20px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:10px; z-index:60; }
+    #share-floating button { width:46px; height:46px; display:flex; align-items:center; justify-content:center; border-radius:12px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.06); cursor:pointer; }
+
+    /* progress bar */
+    #progress { position:fixed; left:0; top:0; height:3px; background:linear-gradient(90deg,#06b6d4,#60a5fa); width:0; z-index:80; }
+
+    /* back to top */
+    #backTop { position:fixed; right:18px; bottom:24px; background:rgba(255,255,255,0.06); color:white; padding:12px; border-radius:12px; display:none; z-index:80; }
+
+    /* related posts grid */
+    .related-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
+    .related-card { background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.04); padding:10px; border-radius:10px; }
+
+    /* small screens adjust */
+    @media(max-width:640px){
+      #post-title { font-size:1.75rem; }
+      .related-grid { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- progress bar -->
+  <div id="progress"></div>
+
+  <!-- floating share -->
+  <div id="share-floating" aria-hidden="true">
+    <button id="float-wa" title="Share to WhatsApp"><i class="fa fa-whatsapp" style="color:#25D366"></i></button>
+    <button id="float-tg" title="Share to Telegram"><i class="fa fa-telegram" style="color:#2ca6de"></i></button>
+    <button id="float-x" title="Share to X"><i class="fa fa-x-twitter"></i></button>
+    <button id="float-copy" title="Copy link"><i class="fa fa-link"></i></button>
+  </div>
+
+  <!-- hero -->
+  <header id="hero" style="background-color:#071022"></header>
+
+  <main class="container">
+    <!-- CONTENT -->
+    <section>
+      <a href="index.html" class="text-cyan-300 hover:underline">← Back to Home</a>
+
+      <div class="card mt-4">
+        <h1 id="post-title">Loading...</h1>
+
+        <div class="meta">
+          <span id="post-date"></span>
+          <span id="reading-time"></span>
+          <span id="post-category" class=""></span>
+        </div>
+
+        <!-- inline share -->
+        <div class="mt-4 flex gap-3 flex-wrap">
+          <button id="share-wa" class="share-btn"><i class="fa fa-whatsapp"></i> WA</button>
+          <button id="share-tg" class="share-btn"><i class="fa fa-telegram"></i> Telegram</button>
+          <button id="share-x" class="share-btn"><i class="fa fa-x-twitter"></i> X</button>
+          <button id="copy-link" class="share-btn"><i class="fa fa-link"></i> Copy link</button>
+          <button id="toggle-theme" class="share-btn"><i class="fa fa-sun"></i> Theme</button>
+        </div>
+
+        <!-- author -->
+        <div class="glass mt-6 flex items-center gap-4">
+          <img src="https://i.pravatar.cc/96" class="w-14 h-14 rounded-full" alt="author" />
+          <div>
+            <div class="font-semibold">Admin</div>
+            <div class="text-sm text-gray-400">Penulis: tutorial jaringan & server</div>
+          </div>
+        </div>
+
+        <!-- content / markdown -->
+        <article id="post-body" class="mt-6"></article>
+
+        <!-- related posts -->
+        <div class="mt-6">
+          <h3 class="text-lg font-semibold text-cyan-300">Related Posts</h3>
+          <div id="related" class="related-grid"></div>
+        </div>
+
+        <!-- share box bottom -->
+        <div class="mt-6" style="border-top:1px solid rgba(255,255,255,0.06); padding-top:14px;">
+          <div class="flex gap-3">
+            <button id="share-twitter" class="share-btn">Twitter</button>
+            <button id="share-facebook" class="share-btn">Facebook</button>
+            <button id="share-whatsapp" class="share-btn">WhatsApp</button>
+          </div>
+        </div>
+
+        <!-- comments (Giscus placeholder) -->
+        <div id="comments" class="mt-8"></div>
+
+      </div>
+    </section>
+
+    <!-- SIDEBAR: TOC + extras -->
+    <aside>
+      <div id="toc" class="glass p-4 sticky hidden">
+        <h4>Table of Contents</h4>
+        <ul id="toc-list" class="text-sm"></ul>
+      </div>
+
+      <div class="glass p-4 mt-4">
+        <h4 class="font-semibold text-cyan-300">About</h4>
+        <p class="text-sm text-gray-300 mt-2">Blog tentang jaringan, Mikrotik, FreeRADIUS, Laravel & server.</p>
+      </div>
+    </aside>
+  </main>
+
+  <!-- back to top -->
+  <button id="backTop" title="Back to top"><i class="fa fa-arrow-up"></i></button>
+
+  <!-- Giscus script (comment system) - configure before use -->
+  <!--
+  <script>
+    function loadGiscus() {
+      const d = document.createElement('script');
+      d.src = 'https://giscus.app/client.js';
+      d.async = true;
+      d.crossOrigin = 'anonymous';
+      d.setAttribute('data-repo', 'YOUR_GITHUB_USERNAME/YOUR_REPO');
+      d.setAttribute('data-repo-id', '');
+      d.setAttribute('data-category', 'Announcements');
+      d.setAttribute('data-category-id', '');
+      d.setAttribute('data-mapping', 'pathname');
+      d.setAttribute('data-reactions-enabled', '1');
+      d.setAttribute('data-emit-metadata', '0');
+      d.setAttribute('data-input-position', 'bottom');
+      d.setAttribute('data-theme', 'preferred_color_scheme');
+      document.getElementById('comments').appendChild(d);
+    }
+  </script>
+  -->
+
+  <script>
+  /***************************************
+   * POSTS_INDEX helper (for related posts)
+   * You can maintain this array in a separate js file
+   * or generate it server-side. Format:
+   * [{slug:'cara-vpn-l2tp', title:'Cara ...'}, ...]
+   ***************************************/
+  const POSTS_INDEX = window.POSTS_INDEX || [
+    { slug: "cara-vpn-l2tp", title: "Cara Membuat VPN L2TP MikroTik" },
+    { slug: "optimasi-hotspot", title: "Cara Optimasi Hotspot MikroTik Untuk Performa Maksimal" },
+    { slug: "pppoe-troubleshooting", title: "Troubleshooting PPPoE: Penyebab Sering Terputus dan Solusinya" },
+    { slug: "laravel-mikrotik-api", title: "Cara Menghubungkan Laravel ke MikroTik Menggunakan API" },
+    { slug: "routing-isp-loadbalance", title: "Load Balancing Dua ISP di MikroTik (ECMP + PCC)" }
+  ];
+
+  // Utility: safe query selector
+  const $ = sel => document.querySelector(sel);
+  const $$ = sel => document.querySelectorAll(sel);
+
+  // Format reading time from plain text
+  function readingTime(text){
+    const words = text.trim().split(/\s+/).filter(Boolean).length;
+    return Math.max(1, Math.ceil(words / 200)) + " min read";
+  }
+
+  // Parse frontmatter (simple)
+  function parseFrontMatter(md){
+    const m = md.match(/^---\s*([\s\S]*?)\s*---/);
+    if(!m) return {meta:{}, content:md};
+    const fmRaw = m[1];
+    const content = md.slice(m[0].length).trim();
+    const meta = {};
+    fmRaw.split(/\r?\n/).forEach(line => {
+      const [k, ...rest] = line.split(':');
+      if(!k) return;
+      meta[k.trim()] = rest.join(':').trim();
+    });
+    return {meta, content};
+  }
+
+  // Set related posts (simple match by same word in slug/title)
+  function buildRelated(currentSlug){
+    const container = $('#related');
+    container.innerHTML = '';
+    const candidates = POSTS_INDEX.filter(p => p.slug !== currentSlug);
+    // pick top 4
+    candidates.slice(0,4).forEach(p => {
+      const el = document.createElement('a');
+      el.className = 'related-card';
+      el.href = `post.html?slug=${p.slug}`;
+      el.innerHTML = `<div class="font-semibold">${p.title}</div><div class="text-xs text-gray-400 mt-1">Read</div>`;
+      container.appendChild(el);
+    });
+  }
+
+  // copy helper
+  async function copyLink(text){
+    try {
+      await navigator.clipboard.writeText(text);
+      alert('Link disalin!');
+    } catch(e){ alert('Gagal menyalin'); }
+  }
+
+  // Add copy button to code blocks
+  function attachCodeCopy(){
+    document.querySelectorAll('pre').forEach(pre=>{
+      if(pre.querySelector('.code-copy')) return;
+      const btn = document.createElement('button');
+      btn.className = 'code-copy';
+      btn.innerText = 'Copy';
+      btn.addEventListener('click', async ()=>{
+        const code = pre.querySelector('code')?.innerText || pre.innerText;
+        try{ await navigator.clipboard.writeText(code); btn.innerText='Copied'; setTimeout(()=>btn.innerText='Copy',1200); }catch(e){ btn.innerText='Err'; setTimeout(()=>btn.innerText='Copy',1200);}
+      });
+      pre.style.position='relative';
+      pre.appendChild(btn);
+    });
+  }
+
+  // Progress bar -> updates width on scroll relative to article
+  function initProgress(){
+    const prog = document.getElementById('progress');
+    const article = document.getElementById('post-body');
+    if(!article) return;
+    window.addEventListener('scroll', ()=>{
+      const rect = article.getBoundingClientRect();
+      const total = Math.max(1, article.scrollHeight - window.innerHeight);
+      const scrolled = Math.min(Math.max(0, window.scrollY - (article.offsetTop - 80)), total);
+      const pct = Math.max(0, Math.min(100, (scrolled/total) * 100));
+      prog.style.width = pct + '%';
+    }, {passive:true});
+  }
+
+  // sticky TOC is handled with CSS position:sticky. This makes it appear on desktop.
+  // Toggle theme (dark/light)
+  const themeToggle = document.getElementById('toggle-theme');
+  if(themeToggle){
+    themeToggle.addEventListener('click', ()=>{
+      document.documentElement.classList.toggle('light');
+      // You could persist to localStorage here
+    });
+  }
+
+  // back to top
+  const backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', ()=>{
+    if(window.scrollY > 400) backTop.style.display = 'block'; else backTop.style.display='none';
+  });
+  backTop.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+
+  // floating share handlers
+  $('#float-wa').addEventListener('click', ()=> window.open(`https://wa.me/?text=${encodeURIComponent(document.title + ' ' + location.href)}`));
+  $('#float-tg').addEventListener('click', ()=> window.open(`https://t.me/share/url?url=${encodeURIComponent(location.href)}&text=${encodeURIComponent(document.title)}`));
+  $('#float-x').addEventListener('click', ()=> window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(document.title + ' ' + location.href)}`));
+  $('#float-copy').addEventListener('click', ()=> copyLink(location.href));
+
+  // inline share buttons
+  $('#share-wa').addEventListener('click', ()=> window.open(`https://wa.me/?text=${encodeURIComponent(document.title + ' ' + location.href)}`));
+  $('#share-tg').addEventListener('click', ()=> window.open(`https://t.me/share/url?url=${encodeURIComponent(location.href)}&text=${encodeURIComponent(document.title)}`));
+  $('#share-x').addEventListener('click', ()=> window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(document.title + ' ' + location.href)}`));
+  $('#copy-link').addEventListener('click', ()=> copyLink(location.href));
+  $('#share-twitter').addEventListener('click', ()=> window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(document.title + ' ' + location.href)}`));
+  $('#share-facebook').addEventListener('click', ()=> window.open(`https://www.facebook.com/sharer.php?u=${encodeURIComponent(location.href)}`));
+  $('#share-whatsapp').addEventListener('click', ()=> window.open(`https://wa.me/?text=${encodeURIComponent(document.title + ' ' + location.href)}`));
+
+  // MAIN: load markdown (supports frontmatter)
+  (function(){
+    // older versions of your code used ?slug param; keep both ?slug and ?post for compatibility
+    const params = new URLSearchParams(location.search);
+    const slug = params.get('slug') || params.get('post');
+    if(!slug){
+      document.getElementById('post-body').innerHTML = '<p class="text-red-400">No post specified (use ?slug=nama-post or ?post=nama-post).</p>';
+      return;
+    }
+
+    // fetch file from blog/ or posts/ (try both)
+    const tryFetch = async (paths) => {
+      for(let p of paths){
+        try {
+          const r = await fetch(`${p}/${slug}.md`);
+          if(!r.ok) continue;
+          const text = await r.text();
+          return {text, path:p};
+        } catch(e){ continue; }
+      }
+      throw new Error('Post not found on available paths');
+    };
+
+    tryFetch(['blog','posts','_posts']).then(({text, path})=>{
+      const parsed = parseFrontMatter(text);
+      const meta = parsed.meta || {};
+      const content = parsed.content || '';
+
+      // set title/date/image/category
+      const title = meta.title || slug.replace(/-/g,' ');
+      const date = meta.date || '';
+      const image = meta.image || '';
+      const category = meta.category || '';
+      document.getElementById('page-title').textContent = title;
+      document.getElementById('post-title').textContent = title;
+      document.getElementById('post-date').textContent = date;
+      if(category) document.getElementById('post-category').innerHTML = `<span class="text-xs px-2 py-1 rounded bg-cyan-900/30 text-cyan-300">${category}</span>`;
+      if(image) document.getElementById('hero').style.backgroundImage = `url('${image}')`;
+
+      // reading time
+      document.getElementById('reading-time').textContent = '• ' + readingTime(content);
+
+      // render markdown
+      document.getElementById('post-body').innerHTML = marked.parse(content);
+
+      // add copy buttons to <pre>
+      attachCodeCopy();
+
+      // highlight
+      hljs.highlightAll();
+
+      // generate TOC
+      generateTOC();
+
+      // related posts
+      buildRelated(slug);
+
+      // init progress
+      initProgress();
+
+      // optionally load comments if configured
+      // loadGiscus();
+
+    }).catch(err=>{
+      console.error(err);
+      document.getElementById('post-body').innerHTML = `<p class="text-red-400">Error loading post: ${err.message}</p>`;
+    });
+  })();
+
+  // make sure code-copy appears after markdown render (handles SPA-ish reloads)
+  const obs = new MutationObserver(()=> attachCodeCopy());
+  obs.observe(document.getElementById('post-body'), { childList:true, subtree:true });
+
+  </script>
+</body>
+</html>

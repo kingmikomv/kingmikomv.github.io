@@ -1,0 +1,11 @@
+<h2>Apa itu L2TP?</h2>
+<p>L2TP (Layer 2 Tunneling Protocol) adalah protokol VPN yang umum digunakan untuk menghubungkan router-client atau remote user ke jaringan pusat.<br>
+Kelebihannya adalah mudah dikonfigurasi dan bisa memakai IPSEC untuk keamanan ekstra.</p>
+<p><img src="https://picsum.photos/seed/l2tp1/800/400" alt="Ilustrasi L2TP"></p>
+<hr>
+<h2>Konfigurasi L2TP Server</h2>
+<p>Berikut konfigurasi dasar L2TP server di MikroTik:</p>
+<p><img src="https://picsum.photos/seed/l2tp2/800/400" alt="Konfigurasi L2TP Server"></p>
+<pre><code class="language-shell">/interface l2tp-server server
+set enabled=yes use-ipsec=yes ipsec-secret=password123 default-profile=default
+</code></pre>

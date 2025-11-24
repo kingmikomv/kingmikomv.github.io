@@ -1,0 +1,14 @@
+[
+  {
+    "title": "ISP Dashboard",
+    "description": "Realtime monitoring and provisioning.",
+    "image": "projects/isp-dashboard.jpg",
+    "link": "http://itchronicles.com/wp-content/uploads/2024/01/network-monitoringjpg.jpg"
+  },
+  {
+    "title": "Automation Suite",
+    "description": "Provisioning automation & scripting.",
+    "image": "projects/automation.jpg",
+    "link": "https://example.com/auto"
+  }
+]

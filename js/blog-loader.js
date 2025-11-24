@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
   ];
 
   posts.forEach(slug => {
-    fetch(`blog/${slug}.md`)
+    fetch(`_post/${slug}.md`)
       .then(res => res.text())
       .then(md => {
         const fm = extractFrontMatter(md);
